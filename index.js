@@ -11,7 +11,7 @@
  * getCohort({cohort: 3476, name: "Charlie"}); // 3476
  */
 export function getCohort(student) {
-  // TODO
+  return student.cohort;
 }
 
 /**
@@ -30,7 +30,14 @@ export function getCohort(student) {
  * sortStudents({cohort: 1, name: "Alice"}, {cohort: 2, name: "Alice"}); // {cohort: 1, name: "Alice"}
  */
 export function sortStudents(studentA, studentB) {
-  // TODO
+  if(studentA.name === studentB.name){
+    return studentA;
+  }
+  if(studentA.name < studentB.name){
+    return studentA;
+  } else {
+    return studentB;
+  }
 }
 
 /**
@@ -47,7 +54,11 @@ export function sortStudents(studentA, studentB) {
  * makeFlag("yellow", "triangle"); // { color: "yellow", icon: "triangle" }
  */
 export function makeFlag(color, icon) {
-  // TODO
+  let newObject = {
+    color: color,
+    icon: icon,
+  }
+  return newObject;
 }
 
 /**
@@ -63,7 +74,9 @@ export function makeFlag(color, icon) {
  * increment({value: -5}); // {value: -4}
  */
 export function increment(count) {
-  // TODO
+  count.value +=1;
+  return count;
+  
 }
 
 /**
@@ -90,7 +103,14 @@ export function increment(count) {
  *
  */
 export function getTaxicabDistance(from, to) {
-  // TODO
+  if(to.x === from.x && to.y === from.y){
+    return 0;
+  }
+  let distance = 0;
+  distance += (Math.abs(to.x - from.x))
+  distance += (Math.abs(to.y - from.y))
+
+  return distance;
 }
 
 /**
@@ -106,7 +126,14 @@ export function getTaxicabDistance(from, to) {
  * getHerbivores([{name: "Rabbit", isHerbivore: true}]); // [{name: "Rabbit", isHerbivore: true}]
  */
 export function getHerbivores(animals) {
-  // TODO
+  let arrayOfHervivoures = [];
+  for(let i = 0; i < animals.length; i++){
+    let curObject = animals[i]
+      if (curObject.isHerbivore === true){
+        arrayOfHervivoures.push(curObject);
+      }
+  }
+  return arrayOfHervivoures;
 }
 
 /**
@@ -122,7 +149,15 @@ export function getHerbivores(animals) {
  * getCarnivoreNames([{name: "Wolf", isCarnivore: true}]); // ["Wolf"]
  */
 export function getCarnivoreNames(animals) {
-  // TODO
+  let carnivors = []
+  for(let i = 0; i < animals.length; i++){
+    let curObject = animals[i]
+    if(curObject.isCarnivore === true){
+      carnivors.push(curObject.name)
+    }
+  }
+
+  return carnivors;
 }
 
 /**
@@ -143,7 +178,12 @@ export function getCarnivoreNames(animals) {
  * getTotalCost([{name: "Notebook", quantity: 0, price: 5}]); // 0
  */
 export function getTotalCost(cart) {
-  // TODO
+  let totalPrice = 0;
+  for(let i = 0; i < cart.length; i++){
+    let curItem = cart[i]
+    totalPrice += curItem.price * curItem.quantity
+  }
+  return totalPrice;
 }
 
 /**
@@ -163,7 +203,12 @@ export function getTotalCost(cart) {
  * zip(["x"], ["x"]); // {x: "x"}
  */
 export function zip(keys, values) {
-  // TODO
+  let finalObject = {};
+  for(let i = 0; i < keys.length; i++){
+     finalObject[keys[i]] = values[i]
+  }
+  return finalObject;
+  
 }
 
 /**
@@ -179,5 +224,14 @@ export function zip(keys, values) {
  * countCharacters("aAa"); // {a: 2, A: 1}
  */
 export function countCharacters(word) {
-  // TODO
+
+  let letersObject = {}
+  for(let i = 0; i < word.length; i++){
+    if(!(word[i] in letersObject)){
+      letersObject[word[i]] = 1;
+    } else{
+      letersObject[word[i]] += 1
+    }
+  }
+  return letersObject;
 }
